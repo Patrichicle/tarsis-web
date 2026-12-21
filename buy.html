@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buy Gems · Tarsis</title>
-<meta name="description" content="Buy gems for your Tarsis account.">
+<title>Buy Gems · Ysendor</title>
+<meta name="description" content="Buy gems for your Ysendor account.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 <body>
 <div class="marco">
 <header>
-<a class="logo fell" href="index.html"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 120 120" fill="none" stroke="#7a2e1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="52"/><path d="M60 18 L67 53 L102 60 L67 67 L60 102 L53 67 L18 60 L53 53 Z" fill="#7a2e1c" fill-opacity="0.2"/></svg>Tarsis</a>
+<a class="logo fell" href="index.html"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 120 120" fill="none" stroke="#7a2e1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="52"/><path d="M60 18 L67 53 L102 60 L67 67 L60 102 L53 67 L18 60 L53 53 Z" fill="#7a2e1c" fill-opacity="0.2"/></svg>Ysendor</a>
 <nav>
 <a href="index.html#world">The World</a>
 <a href="index.html#vocations">Vocations</a>
@@ -91,18 +91,24 @@ const PAYMENT_LINKS = [
   botones.forEach((b, i) => b.addEventListener("click", () => { elegido = i; pintar(); }));
   cuenta.addEventListener("input", pintar);
   acepto.addEventListener("change", pintar);
+  // Stripe descarta sin avisar los client_reference_id con ñ o tildes: esos nombres van como «u_» + base64url (UTF-8),
+  // y el servidor los descodifica (PagosStripe.CuentaDe)
+  function referencia(n) {
+    if (/^[A-Za-z0-9]+$/.test(n)) return n;
+    return "u_" + btoa(String.fromCharCode(...new TextEncoder().encode(n))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
   pagar.addEventListener("click", () => {
     const link = PAYMENT_LINKS[elegido];
     if (!link) { errorPago.hidden = false; errorPago.textContent = "Payments are not open yet. Please come back soon."; return; }
     // client_reference_id: así el servidor del juego sabe a qué cuenta darle las gems
-    location.href = link + (link.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(cuenta.value.trim());
+    location.href = link + (link.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(referencia(cuenta.value.trim()));
   });
   pintar();
 })();
 </script>
 </main>
 <footer>
-<span>© 2026 Tarsis</span>
+<span>© 2026 Ysendor</span>
 <nav>
 <a href="terms.html">Terms of Use</a>
 <a href="privacy.html">Privacy Policy</a>
