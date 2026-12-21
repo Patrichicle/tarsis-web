@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy Gems · Tarsis</title>
+<meta name="description" content="Buy gems for your Tarsis account.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="marco">
+<header>
+<a class="logo fell" href="index.html"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 120 120" fill="none" stroke="#7a2e1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="52"/><path d="M60 18 L67 53 L102 60 L67 67 L60 102 L53 67 L18 60 L53 53 Z" fill="#7a2e1c" fill-opacity="0.2"/></svg>Tarsis</a>
+<nav>
+<a href="index.html#world">The World</a>
+<a href="index.html#vocations">Vocations</a>
+<a href="index.html#news">Chronicles</a>
+<a href="buy.html">Gems</a>
+<a href="index.html#download"><b>Download</b></a>
+</nav>
+</header>
+<main class="legal" style="max-width:980px">
+<h1>Buy Gems</h1>
+<p>Gems buy cosmetics, the premium battle pass and other extras in the in-game store (key <b>G</b>). They belong to your <b>account</b>, so every character on it can use them.</p>
+
+<!-- PAGOS: pega aquí los 6 Payment Links de Stripe (https://buy.stripe.com/...), en el orden de los paquetes. -->
+<script>
+const PAYMENT_LINKS = [
+  "",  // Gem Pouch     5 €     500 gems
+  "",  // Gem Bag      10 €   1,050 gems
+  "",  // Gem Sack     25 €   2,750 gems
+  "",  // Gem Chest    50 €   5,750 gems
+  "",  // Gem Vault   100 €  12,000 gems
+  "",  // Gem Treasure 200 € 25,000 gems
+];
+</script>
+
+<h2>1. Your account</h2>
+<p style="margin-top:0">The name you use to log in to the game (not your character's name).</p>
+<input id="cuenta" class="campo" type="text" maxlength="20" autocomplete="username" spellcheck="false" placeholder="Account name">
+<p id="errorCuenta" class="error" hidden></p>
+
+<h2>2. Choose a pack</h2>
+<div class="paquetes">
+<button type="button" class="paquete" data-pack="0"><span class="fell nombre">Gem Pouch</span><span class="gems">500 gems</span><span class="extra">&nbsp;</span><span class="precio">5 €</span></button>
+<button type="button" class="paquete" data-pack="1"><span class="fell nombre">Gem Bag</span><span class="gems">1,050 gems</span><span class="extra">+5% bonus</span><span class="precio">10 €</span></button>
+<button type="button" class="paquete" data-pack="2"><span class="fell nombre">Gem Sack</span><span class="gems">2,750 gems</span><span class="extra">+10% bonus</span><span class="precio">25 €</span></button>
+<button type="button" class="paquete" data-pack="3"><span class="fell nombre">Gem Chest</span><span class="gems">5,750 gems</span><span class="extra">+15% bonus</span><span class="precio">50 €</span></button>
+<button type="button" class="paquete" data-pack="4"><span class="fell nombre">Gem Vault</span><span class="gems">12,000 gems</span><span class="extra">+20% bonus</span><span class="precio">100 €</span></button>
+<button type="button" class="paquete" data-pack="5"><span class="fell nombre">Gem Treasure</span><span class="gems">25,000 gems</span><span class="extra">+25% bonus</span><span class="precio">200 €</span></button>
+</div>
+
+<h2>3. Pay</h2>
+<label class="acepto"><input id="acepto" type="checkbox"><span>I ask for my gems to be delivered right away, and I understand that once they are delivered I lose my 14-day right of withdrawal (<a href="terms.html">Terms of Use</a>, section 4).</span></label>
+<p id="resumen" class="pequeño" style="font-style:normal"></p>
+<button id="pagar" type="button" class="boton" disabled>Pay with Stripe</button>
+<p id="errorPago" class="error" hidden></p>
+<p class="pequeño">Payments are processed securely by Stripe; we never see your card details. Prices include VAT. Your gems arrive in your account within a minute after paying; if you are playing, you will see a message in the game.</p>
+</main>
+<script>
+(function () {
+  const cuenta = document.getElementById("cuenta"), acepto = document.getElementById("acepto"), pagar = document.getElementById("pagar");
+  const errorCuenta = document.getElementById("errorCuenta"), errorPago = document.getElementById("errorPago"), resumen = document.getElementById("resumen");
+  const botones = Array.from(document.querySelectorAll(".paquete"));
+  let elegido = -1;
+
+  // el juego abre esta página con ?account=<cuenta>&pack=<paquete>
+  const q = new URLSearchParams(location.search);
+  if (q.get("account")) cuenta.value = q.get("account");
+  if (q.get("pack") !== null && botones[+q.get("pack")]) elegido = +q.get("pack");
+
+  function errorDeCuenta(n) {
+    if (n.length < 3 || n.length > 20) return "The account name must be between 3 and 20 characters long.";
+    if (!/^[\p{L}\p{N}]+$/u.test(n)) return "The account name can only contain letters and numbers (no spaces).";
+    return null;
+  }
+  function pintar() {
+    botones.forEach((b, i) => b.classList.toggle("elegido", i === elegido));
+    const n = cuenta.value.trim(), err = n ? errorDeCuenta(n) : null;
+    errorCuenta.hidden = !err; errorCuenta.textContent = err || "";
+    const b = botones[elegido];
+    resumen.textContent = b && n && !err
+      ? `${b.querySelector(".gems").textContent} (${b.querySelector(".nombre").textContent}) for the account "${n}" · ${b.querySelector(".precio").textContent}`
+      : "Enter your account and choose a pack.";
+    pagar.disabled = !(b && n && !err && acepto.checked);
+  }
+  botones.forEach((b, i) => b.addEventListener("click", () => { elegido = i; pintar(); }));
+  cuenta.addEventListener("input", pintar);
+  acepto.addEventListener("change", pintar);
+  pagar.addEventListener("click", () => {
+    const link = PAYMENT_LINKS[elegido];
+    if (!link) { errorPago.hidden = false; errorPago.textContent = "Payments are not open yet. Please come back soon."; return; }
+    // client_reference_id: así el servidor del juego sabe a qué cuenta darle las gems
+    location.href = link + (link.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(cuenta.value.trim());
+  });
+  pintar();
+})();
+</script>
+</main>
+<footer>
+<span>© 2026 Tarsis</span>
+<nav>
+<a href="terms.html">Terms of Use</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="mailto:[CONTACT EMAIL]">Contact</a>
+</nav>
+</footer>
+</div>
+</body>
+</html>
