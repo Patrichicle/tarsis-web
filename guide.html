@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · Ysendor</title>
+<meta name="description" content="The Ysendor guide: vocations, skills, PvP, equipment, hunting, dungeons, houses, trade and every system in the game.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="marco">
+<header>
+<a class="logo fell" href="index.html"><img src="icono.webp" alt="" width="48" height="48" style="border-radius:10px">Ysendor</a>
+<nav>
+<a href="index.html#world">The World</a>
+<a href="index.html#vocations">Vocations</a>
+<a href="index.html#news">Chronicles</a>
+<a href="guide.html">Guide</a>
+<a href="buy.html">Gems</a>
+<a href="index.html#download"><b>Download</b></a>
+</nav>
+</header>
+<main class="guia">
+<aside class="guia-lado">
+<input id="buscar" class="campo" type="search" placeholder="Search the guide…" autocomplete="off" aria-label="Search the guide">
+<details id="temas" open><summary>All topics</summary><nav id="indice" aria-label="Guide topics"></nav></details>
+</aside>
+<div class="guia-cuerpo">
+<div id="resultados" hidden></div>
+<article id="articulo"></article>
+<div id="relacionados"></div>
+</div>
+</main>
+<footer>
+<span>© 2026 Ysendor</span>
+<nav>
+<a href="terms.html">Terms of Use</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="mailto:ysendoronline@gmail.com">Contact</a>
+</nav>
+</footer>
+</div>
+
+<script>
+// Guía: cada artículo tiene id (va en la dirección, guide.html#id), categoría, título, palabras clave,
+// relacionados (ids de otros artículos) y el texto en HTML. Para añadir uno, copia un bloque y cámbialo.
+const A = [
+// ---------------------------------------------------------------- Getting started
+{id:"first-steps", cat:"Getting started", t:"Your first steps", k:"tutorial driftwood new player start beginner ship captain sail",
+ r:["controls","vocations","npcs","death"], h:`
+<p>Every new character wakes up on <b>Driftwood Isle</b>, a small island where you learn the basics: how to move, fight, pick up loot, talk to NPCs and use your backpack. Follow the quests of the islanders; they are short and show you each part of the game.</p>
+<p>When you are done, the captain takes you across the sea to <b>Aldermoor</b>, the capital. From there the whole world is open to you. Dying on Driftwood Isle costs nothing, so it is a safe place to try things out.</p>
+<h3>Good habits from day one</h3>
+<ul>
+<li>Talk to everyone: NPCs sell, buy, give quests and tell you things you will not find anywhere else.</li>
+<li>Keep some potions on your action bar and some food in your backpack: food keeps your health and mana regenerating.</li>
+<li>Store what you do not need in your depot, so you do not lose it if you die.</li>
+<li>Buy your blessings at the temple before going somewhere dangerous.</li>
+</ul>`},
+{id:"controls", cat:"Getting started", t:"Controls and windows", k:"keys keyboard shortcuts hotkeys keybinds wasd camera menu escape move walk diagonal turn ctrl ground speed mud snow road",
+ r:["first-steps","settings","spells"], h:`
+<p>Move with <b>W A S D</b> or the arrow keys, or click where you want to go. <b>Tab</b> picks the next target, <b>Enter</b> opens the chat and <b>Escape</b> opens the menu. Your spells, potions and runes go on the action bar; drag them there and press their key to use them.</p>
+<p>You move one square at a time. Hold two keys for a diagonal step; you can step around a corner, but not through two blocked squares. <b>Ctrl + a direction</b> turns you that way without moving. The ground changes your pace: streets and floors are the fastest, roads a little faster than grass, and mud, swamp and snow slow you down.</p>
+<h3>Window keys</h3>
+<table class="tabla">
+<tr><td>I</td><td>Backpack</td><td>C</td><td>Character</td></tr>
+<tr><td>R</td><td>Battle list</td><td>M</td><td>Map</td></tr>
+<tr><td>H</td><td>Spell book</td><td>O</td><td>Customization</td></tr>
+<tr><td>L</td><td>Quest log</td><td>F</td><td>Friends</td></tr>
+<tr><td>V</td><td>Weekly event</td><td>B</td><td>Battle pass</td></tr>
+<tr><td>G</td><td>Store</td><td>U</td><td>Guild</td></tr>
+<tr><td>K</td><td>Trade packs</td><td>N</td><td>Hunt analyzer</td></tr>
+<tr><td>J</td><td>Bestiary</td><td>Y</td><td>Achievements</td></tr>
+<tr><td>P</td><td>Market</td><td>T</td><td>House</td></tr>
+<tr><td>X</td><td>Bot</td><td>Z</td><td>Highscores</td></tr>
+<tr><td>Q</td><td>Wheel of Destiny</td><td></td><td></td></tr>
+</table>
+<p>You can change every key in the settings. A key already used for movement or another window is refused, unless you add Ctrl or Alt.</p>`},
+{id:"settings", cat:"Getting started", t:"Settings and camera", k:"options camera classic free graphics performance health bars arc minimap rotate",
+ r:["controls"], h:`
+<p>Open the menu with <b>Escape</b> and choose <b>Settings</b>. The most important choice is the camera:</p>
+<ul>
+<li><b>Classic (fixed)</b>: the camera always looks from the same angle, like a classic isometric game. Roofs open when you are near a house.</li>
+<li><b>Free (360°)</b>: drag with the mouse to turn the camera around your character.</li>
+</ul>
+<p>You can also show your health and mana as arcs around your character, turn damage numbers on or off, let the minimap turn with the camera and lower the graphics if the game runs slowly.</p>`},
+// ---------------------------------------------------------------- Character
+{id:"vocations", cat:"Character", t:"Vocations", k:"class knight paladin sorcerer druid choose vocation health mana",
+ r:["skills","promotion","spells","levels"], h:`
+<p>When you create a character you choose one of four vocations. The vocation decides how much health and mana you get each level, how fast you learn each skill and which spells you can use.</p>
+<table class="tabla">
+<tr><th>Vocation</th><th>Health / level</th><th>Mana / level</th><th>Best at</th></tr>
+<tr><td>Knight</td><td>15</td><td>5</td><td>Melee with sword, axe or club and a shield</td></tr>
+<tr><td>Paladin</td><td>10</td><td>15</td><td>Distance fighting with bows and spears, holy magic</td></tr>
+<tr><td>Sorcerer</td><td>5</td><td>30</td><td>Damage magic: fire, energy and death</td></tr>
+<tr><td>Druid</td><td>5</td><td>30</td><td>Healing for yourself and others, ice and earth magic</td></tr>
+</table>
+<p>Every character starts at level 1 with 150 health and 50 mana. Knights learn melee skills fastest, paladins distance fighting, and sorcerers and druids magic level.</p>`},
+{id:"levels", cat:"Character", t:"Levels and experience", k:"level up exp experience xp formula speed health mana",
+ r:["skills","stamina","party","death"], h:`
+<p>You gain experience by killing monsters. The experience you need grows with each level: level 2 needs 100 points, level 8 needs 4,200 and level 50 needs 1,847,300 in total.</p>
+<p>Each level gives you more health and mana (according to your vocation) and a little more speed. Hunting in a group gives extra experience (see <a href="#party">Party and raid</a>), and the boosted creature of the day gives double.</p>
+<p>When you die you lose part of your experience, and you can even lose a level. See <a href="#death">Death and blessings</a>.</p>`},
+{id:"skills", cat:"Character", t:"Skills", k:"skill fist sword axe club distance shielding magic level fishing train",
+ r:["vocations","training","proficiency","imbuements"], h:`
+<p>Skills improve by using them: hit with a sword and your sword fighting rises, cast spells and your magic level rises, block blows with a shield and your shielding rises.</p>
+<ul>
+<li><b>Fist, Sword, Axe, Club, Distance and Shielding</b> start at 10.</li>
+<li><b>Magic level</b> starts at 0 and rises with the mana you spend.</li>
+<li><b>Fishing</b> starts at 0 and rises with every cast that uses a worm.</li>
+</ul>
+<p>Each level takes longer than the last, and how much longer depends on your vocation. Skills are never lost when you die. To raise them faster, use <a href="#training">exercise weapons</a>.</p>`},
+{id:"promotion", cat:"Character", t:"Promotion", k:"promotion king ysmar castle elite knight royal paladin master sorcerer elder druid",
+ r:["vocations","wheel","spells","death"], h:`
+<p>From level <b>20</b>, King Ysmar can promote you for <b>20,000 gold</b>. You will find him on his throne, in the castle north of Aldermoor. Ask him for a <i>promotion</i>.</p>
+<p>A promotion is never lost. Your vocation gets its new name (Elite Knight, Royal Paladin, Master Sorcerer or Elder Druid) and:</p>
+<ul>
+<li>you regenerate health and mana faster;</li>
+<li>you lose 30% less experience when you die;</li>
+<li>you can learn and use the greatest spells;</li>
+<li>from level 51 you can use the <a href="#wheel">Wheel of Destiny</a>.</li>
+</ul>`},
+{id:"wheel", cat:"Character", t:"Wheel of Destiny", k:"wheel destiny points domains revelation gift of life avatar mastery spiritual outburst",
+ r:["promotion","levels","vocations"], h:`
+<p>Promoted characters of level 51 or more get one point of the Wheel of Destiny for each level above 50. Open it with <b>Q</b>.</p>
+<p>The wheel has four domains (green, red, purple and blue), each with nine slots in three rings: the centre slot takes 50 points, the middle ones 75 and the outer ones 100. A slot can only be filled when the one before it, towards the centre, is full. You can take points out again (starting from the outside) and put them somewhere else.</p>
+<p>Every full slot gives you health and mana, and some give an extra effect: healing, damage, resistance, critical hits, your main skill, magic level, mana or shielding. With 250, 500 and 1000 points in a domain you unlock its <b>revelation</b>: <i>Gift of Life</i> (green), <i>Avatar</i> (red), <i>Mastery</i> (purple) and <i>Spiritual Outburst</i> (blue).</p>`},
+{id:"proficiency", cat:"Character", t:"Weapon proficiency", k:"proficiency weapon perks tree level bar critical leech boss damage",
+ r:["skills","equipment","forge"], h:`
+<p>Every weapon remembers the battles it has fought. Each kill with it fills its proficiency bar, and each new level lets you choose a <b>perk</b> for that weapon type. Better weapons have more levels (from 2 up to 7).</p>
+<p>You can see the bars of all your weapons in the character window (<b>C</b>), below your equipment. Press <b>Perks</b> there, or choose <b>Proficiency</b> in the menu, to open the weapon's tree. At the first levels you choose between 2 perks; from the third level on, between 3.</p>
+<p>Perks include more damage, more critical hit chance, more critical damage, life leech, mana leech, more skill and more damage against bosses.</p>
+<p>Your first choice on each level can be made anywhere. To <b>change</b> a perk later you must be in a town or a protection zone and out of combat.</p>`},
+{id:"death", cat:"Character", t:"Death and blessings", k:"die death lose experience items backpack blessing priest temple red skull",
+ r:["pvp","bound-items","promotion","dungeons"], h:`
+<p>When you die you go back to the temple and you lose:</p>
+<ul>
+<li><b>10% of your total experience</b> (30% less if you are promoted). You can lose a level, but never your skills.</li>
+<li><b>Your backpack</b> with everything in it, and each piece of your equipment has a 10% chance of being lost. Lost items lie where you died, and anyone can take them.</li>
+</ul>
+<h3>Blessings</h3>
+<p>The priest in the temple sells <b>two blessings</b>. They cost 2,000 gold each up to level 30, and 200 more for each level above that. With one blessing you lose half; with both you lose nothing. Blessings are used up when you die, so buy them again afterwards.</p>
+<p>Blessings do <b>not</b> protect you if you have a red skull: then you lose all your equipment and more experience. See <a href="#pvp">PvP</a>.</p>
+<h3>Where dying costs less</h3>
+<ul>
+<li>On Driftwood Isle (the tutorial), in the event arena and in the Drome you lose nothing.</li>
+<li>In a dungeon you lose experience but no items, and you come back at the dungeon's entrance.</li>
+<li>Bound items are never dropped: they go to your depot.</li>
+</ul>`},
+{id:"stamina", cat:"Character", t:"Stamina", k:"stamina hours hunting offline regenerate experience",
+ r:["levels","training"], h:`
+<p>You have up to <b>24 hours</b> of stamina. It is only spent while you are hunting (fighting monsters, and for a minute after the last blow). When it reaches zero, monsters stop giving you experience.</p>
+<p>Stamina comes back while you are logged out: after the first 10 minutes, you get one minute of stamina for every 3 minutes away.</p>`},
+{id:"outfits", cat:"Character", t:"Outfits and customization", k:"outfit colors customization look appearance mount",
+ r:["achievements","store"], h:`
+<p>Open the customization window with <b>O</b> to change your outfit and the colours of each part of it (head, main, secondary and detail). New outfits are unlocked by playing: for example, with 100 and 400 achievement points.</p>
+<p>The store also has auras, trails, name colours and titles that only change how you look. See <a href="#store">Gems and the store</a>.</p>`},
+// ---------------------------------------------------------------- Combat
+{id:"spells", cat:"Combat", t:"Spells and runes", k:"spells magic runes exura exori utani spell book words mana cooldown",
+ r:["vocations","magic-shield","conditions","summons"], h:`
+<p>Spells are learned from the spell teachers in the towns. Each one needs a level, a vocation and sometimes a promotion. Open your spell book with <b>H</b> to see the ones you know, then drag them to your action bar. You can also cast a spell by saying its words in the chat.</p>
+<p>Some spells create <b>runes</b> from blank runes. Runes can be used by anyone with the required magic level, and many of them can be thrown at a target from a distance.</p>
+<p>Potions restore health or mana. You can drink one every second.</p>`},
+{id:"magic-shield", cat:"Combat", t:"Magic Shield", k:"magic shield utamo vita exana vita mana shield potion",
+ r:["spells","conditions"], h:`
+<p><b>utamo vita</b> wraps you in a magic shield for 60 seconds. While it lasts, the damage you receive is paid with your mana instead of your health, up to <i>level × 7.6 + magic level × 7 + 300</i>. It breaks when it reaches that amount or when you run out of mana. <b>exana vita</b> removes it. There is also a Magic Shield Potion.</p>`},
+{id:"conditions", cat:"Combat", t:"Conditions", k:"poison burning fire energy electrified bleeding paralysis paralyze exana pox flam vis kor antidote",
+ r:["spells","bestiary"], h:`
+<p>Some monsters, fields and runes put a condition on you:</p>
+<ul>
+<li><b>Poisoned, burning, electrified and bleeding</b>: you lose health every few seconds.</li>
+<li><b>Paralysed</b>: you move much more slowly.</li>
+</ul>
+<p>The same condition again only renews it. Cure them with <b>exana pox</b> (poison), <b>exana flam</b> (fire), <b>exana vis</b> (energy) and <b>exana kor</b> (bleeding), with the Antidote Rune, or with a Hydra Tongue Salad. A haste spell removes paralysis. Dying removes them all. Active conditions appear under your information on the screen.</p>`},
+{id:"summons", cat:"Combat", t:"Summons", k:"summon creature utevo res pet",
+ r:["spells"], h:`
+<p>With <b>utevo res</b> followed by a creature's name you can summon it to fight for you. You can have up to 2 summons. They go away if you die, log out or move too far from them.</p>`},
+{id:"pvp", cat:"Combat", t:"PvP", k:"pvp player versus player skull white red duel protection zone pz attack players kill",
+ r:["death","party","events","drome"], h:`
+<p>In Ysendor, PvP is <b>your choice</b>. Each player has a PvP switch:</p>
+<ul>
+<li><b>PvP on</b>: you can attack other players, and anyone with PvP on can attack you without any penalty.</li>
+<li><b>PvP off</b>: you cannot attack other players. Anyone who attacks you gets a skull.</li>
+</ul>
+<h3>Skulls</h3>
+<ul>
+<li>Attacking a player who has PvP off gives you a <b>white skull</b> for 15 minutes after your last attack.</li>
+<li>Killing a player who has PvP off gives you a <b>red skull</b> for 24 hours. If you die with a red skull, you lose twice as much experience, all your equipment, and your blessings do not help.</li>
+</ul>
+<p>After attacking a player, for 1 minute you cannot enter a protection zone or turn PvP off.</p>
+<h3>Who is safe</h3>
+<ul>
+<li>Characters under level <b>8</b> cannot attack or be attacked by players.</li>
+<li>Nobody can fight players inside a <b>protection zone</b>: the towns and the temple.</li>
+<li>You cannot attack members of your own party or raid.</li>
+</ul>
+<h3>Duels</h3>
+<p>Challenge another player to a duel from their menu. If they accept, you fight with no skulls and nobody dies: the duel ends when one of you is almost defeated, when you move more than 15 squares apart, or after 5 minutes.</p>
+<p>During the week of the Arena event, the arena is a free-for-all with no skulls. See <a href="#events">Weekly events</a>.</p>`},
+// ---------------------------------------------------------------- Items
+{id:"equipment", cat:"Items and equipment", t:"Equipment", k:"equipment slots head neck armor legs boots ring ammunition weapon shield backpack weight armor attack defense",
+ r:["imbuements","forge","proficiency","bound-items"], h:`
+<p>Your character has slots for the <b>head, neck, body, legs, feet, ring, both hands, ammunition, backpack</b> and a <b>pack</b> on the back (for trade packs). Open the character window with <b>C</b> and drag items onto your character, or double-click them.</p>
+<p>Weapons and armour have a required level and sometimes a vocation. Weapons have attack and defence; armour has armour points; some items also give skills, magic level, speed or protection against an element. Rings like the Time Ring give speed.</p>
+<p>Every piece can be improved with <a href="#imbuements">imbuements</a> and the <a href="#forge">Exaltation Forge</a>.</p>`},
+{id:"loot", cat:"Items and equipment", t:"Loot and the floor", k:"loot bag corpse drop floor throw pick up protected",
+ r:["party","hunt-analyzer","market"], h:`
+<p>When a monster dies, its loot appears in a bag on the floor. For <b>3 minutes</b> it belongs only to the player or party that did the most damage; after that, anyone can take it for 2 more minutes, and then it disappears.</p>
+<p>You can throw items onto the floor up to 7 squares away, as long as you can see the square.</p>`},
+{id:"bound-items", cat:"Items and equipment", t:"Bound items", k:"bound account character cannot trade drop depot gem chest",
+ r:["gems","death","equipment"], h:`
+<p>Some items are <b>bound</b> to your account or your character: gem chests and Drome tokens, for example. They can only be moved between your own backpack and your own depot. They cannot be dropped, traded, sold on the market or sent by mail, and a bag that holds a bound item cannot be dropped or traded either.</p>
+<p>If you die carrying a bound item, it is not lost: it is sent to your depot.</p>`},
+{id:"imbuements", cat:"Items and equipment", t:"Imbuements", k:"imbuement imbuing shrine vampirism void strike scorch frost venom electrify protection slash chop bash precision epiphany blockade swiftness basic intricate powerful",
+ r:["equipment","forge","bestiary"], h:`
+<p>Imbuements are temporary upgrades for your equipment. You apply them at the <b>Imbuing Shrine</b> in the temple of Aldermoor, paying gold and creature products. Each one has three tiers: <b>Basic</b> (5,000 gold), <b>Intricate</b> (25,000) and <b>Powerful</b> (100,000). The higher tiers also need the products of the lower ones.</p>
+<p>An imbuement lasts <b>20 hours of use</b>: time only runs while you wear the item, logged in and outside a protection zone.</p>
+<table class="tabla">
+<tr><th>Imbuement</th><th>Effect (Basic / Intricate / Powerful)</th></tr>
+<tr><td>Vampirism</td><td>Life leech 5 / 10 / 25%</td></tr>
+<tr><td>Void</td><td>Mana leech 3 / 5 / 8%</td></tr>
+<tr><td>Strike</td><td>10% critical chance, +5 / 15 / 40% damage</td></tr>
+<tr><td>Scorch, Frost, Venom, Electrify</td><td>10 / 25 / 50% of the weapon's damage becomes fire, ice, earth or energy (only one per weapon)</td></tr>
+<tr><td>Dragon Hide, Quara Scale, Snake Skin, Cloud Fabric</td><td>Fire, ice, earth or energy protection 3 / 8 / 15%</td></tr>
+<tr><td>Slash, Chop, Bash, Precision, Blockade</td><td>Sword, axe, club, distance or shielding +1 / 2 / 4</td></tr>
+<tr><td>Epiphany</td><td>Magic level +1 / 2 / 4</td></tr>
+<tr><td>Swiftness</td><td>Speed +10 / 15 / 30</td></tr>
+</table>`},
+{id:"forge", cat:"Items and equipment", t:"Exaltation Forge", k:"forge tier fusion transfer dust slivers exalted core onslaught ruse momentum transcendence amplification",
+ r:["equipment","imbuements","proficiency"], h:`
+<p>At the Exaltation Forge you can raise the <b>tier</b> of weapons, armour, helmets, legs and boots. The maximum tier depends on the item's class: class 1 items reach tier 1, class 2 tier 2, class 3 tier 3 and class 4 tier 10.</p>
+<h3>What a tier gives</h3>
+<ul>
+<li><b>Onslaught</b> (weapons): a chance for a fatal hit with +60% damage.</li>
+<li><b>Ruse</b> (armour): a chance to dodge an attack completely.</li>
+<li><b>Momentum</b> (helmets): in combat, a chance every 2 seconds to take 2 seconds off all your spell cooldowns.</li>
+<li><b>Transcendence</b> (legs): while you attack, a chance to become an Avatar for 7 seconds (15% less damage taken and every hit is critical).</li>
+<li><b>Amplification</b> (boots): raises the chance of the other four.</li>
+</ul>
+<h3>Fusion and transfer</h3>
+<p><b>Fusion</b>: two equal items of the same tier, 100 dust and gold give a 50% chance to raise one of them a tier (65% with an exalted core). If it fails, one of them drops a tier (an item of tier 0 is lost); a second core makes that happen only half the time.</p>
+<p><b>Transfer</b>: moves the tier of one item to a tier 0 item of the same kind and class, with one tier less. The first item is lost.</p>`},
+{id:"cooking", cat:"Items and equipment", t:"Food and special dishes", k:"food eat regeneration cook chef jean pierre dish hot cuisine recipe ingredients",
+ r:["hirelings","fishing"], h:`
+<p>Eating food keeps your health and mana regenerating; you can store up to 20 minutes of it.</p>
+<p><b>Special dishes</b> give a bonus for a while: more skill, more speed, faster regeneration and more. You can get them in two ways:</p>
+<ul>
+<li>Bring the ingredients to <b>Jean Pierre</b>, the chef in the tavern of Aldermoor, and cook the dish with him (Rotworm Stew, Hydra Tongue Salad, Roasted Dragon Wings and others).</li>
+<li>Ask the cook of your <a href="#hirelings">hireling</a>: for 15,000 gold you get one of six dishes at random.</li>
+</ul>
+<p>After eating a special dish you must wait 10 minutes before the next one. Dishes cannot be sold on the market or given to others.</p>`},
+// ---------------------------------------------------------------- Hunting
+{id:"bestiary", cat:"Hunting", t:"Bestiary and charms", k:"bestiary charms points kills creature entry wound enflame freeze zap poison curse divine gut dodge low blow",
+ r:["tasks","prey","bosstiary","boosted"], h:`
+<p>Open the bestiary with <b>J</b>. Every monster you and your party kill is counted, and each creature has three stages that reveal more about it. Completing a creature gives you <b>charm points</b>.</p>
+<h3>Charms</h3>
+<p>Spend charm points to unlock charms, then assign each charm to a creature you have completed. Moving a charm to another creature costs your level × 100 gold.</p>
+<ul>
+<li><b>Wound, Enflame, Freeze, Zap, Poison, Curse, Divine</b> (40 points): 10% chance on hit to deal 5% of the creature's maximum health as physical, fire, ice, energy, earth, death or holy damage.</li>
+<li><b>Gut</b> (40): 20% more creature products in its loot.</li>
+<li><b>Dodge</b> (60): 10% chance to dodge its attacks.</li>
+<li><b>Low Blow</b> (80): 8% chance of a critical hit (+50% damage).</li>
+</ul>`},
+{id:"tasks", cat:"Hunting", t:"Hunting tasks", k:"task tasks huntmaster bryn hunt kill points rank huntsman ranger trophy",
+ r:["bestiary","prey","achievements"], h:`
+<p><b>Huntmaster Bryn</b> gives hunting tasks: kill a number of one creature and come back for gold and task points. You can have up to 3 tasks at a time, and repeat each one 20 hours after collecting it. Each task has a level range, from Rats (level 1) to Orc Lords and Corrupted Ents (level 40).</p>
+<p>Task points give you ranks: <b>Huntsman</b> (10), <b>Ranger</b> (50), <b>Big Game Hunter</b> (150) and <b>Trophy Hunter</b> (300).</p>`},
+{id:"prey", cat:"Hunting", t:"Prey", k:"prey slot bonus damage reduction experience loot stars wildcard",
+ r:["bestiary","tasks","daily-reward","store"], h:`
+<p>In the prey tab of the bestiary you choose creatures that give you a bonus while you hunt them: <b>Damage Boost</b>, <b>Damage Reduction</b>, <b>Bonus Experience</b> or <b>Improved Loot</b>. Each bonus has from 1 to 10 stars and lasts 2 hours of hunting.</p>
+<p><b>Prey Wildcards</b> let you reroll the bonus or choose any creature you like. You get them from the daily reward, and you can buy a permanent third prey slot in the store.</p>`},
+{id:"bosstiary", cat:"Hunting", t:"Bosstiary", k:"boss bosses bosstiary bane archfoe nemesis prowess expertise mastery boss points loot",
+ r:["bestiary","raids","dungeons","boosted"], h:`
+<p>Bosses have their own list. Each boss is a <b>Bane</b>, an <b>Archfoe</b> or a <b>Nemesis</b>, and has three stages: <b>Prowess</b>, <b>Expertise</b> and <b>Mastery</b>.</p>
+<table class="tabla">
+<tr><th>Class</th><th>Kills for each stage</th><th>Boss points</th></tr>
+<tr><td>Bane</td><td>25 / 100 / 300</td><td>5 / 15 / 30</td></tr>
+<tr><td>Archfoe</td><td>5 / 20 / 60</td><td>10 / 30 / 60</td></tr>
+<tr><td>Nemesis</td><td>1 / 3 / 5</td><td>10 / 30 / 60</td></tr>
+</table>
+<p>Boss points give you extra loot from every boss in which you have at least Prowess: +25%, plus 1% for every 10 points, up to +250%. The boss of the day counts double and gives +100% loot.</p>`},
+{id:"boosted", cat:"Hunting", t:"Boosted creature", k:"boosted creature of the day double experience loot respawn",
+ r:["bestiary","levels"], h:`
+<p>Every day one creature is <b>boosted</b>: it gives double experience, has double the chance of every item in its loot and comes back twice as fast. You can see which one in the character list, in the chat when you log in, and in the bestiary. A new one is chosen every day at <b>10:00</b> (Madrid time), and none repeats until all have had their turn.</p>`},
+{id:"hunt-analyzer", cat:"Hunting", t:"Hunt analyzer", k:"hunt analyzer profit loot value experience per hour session",
+ r:["loot","market","bot"], h:`
+<p>Press <b>N</b> to open the hunt analyzer. It counts the experience, the loot and the supplies of your session, and values the loot at its average price on the market, so you know how much your hunt is really worth.</p>`},
+{id:"raids", cat:"Hunting", t:"Raids", k:"raid raids invasion town attack monsters waves boss",
+ r:["bosstiary","party"], h:`
+<p>Two or three times a day, monsters attack a town or an area. The whole server is warned three times, one minute apart; with the third warning the first wave arrives, and more come every minute. Some raids end with a boss. Raid monsters do not come back once killed, and the ones still alive after 30 minutes leave.</p>`},
+{id:"dungeons", cat:"Hunting", t:"Dungeons", k:"dungeon dungeons goblin caves troll den sunken crypt chest party instance",
+ r:["party","death","bosstiary","secret-chests"], h:`
+<p>Dungeons are caves with their own copy for each group. Enter alone or with your whole party (everyone must accept the sign and have the minimum level). If nobody from your group is inside for 5 minutes, the copy resets.</p>
+<table class="tabla">
+<tr><th>Dungeon</th><th>Level</th><th>Inside</th></tr>
+<tr><td>Goblin Caves</td><td>8</td><td>Goblins and renegade dwarves</td></tr>
+<tr><td>Troll Den</td><td>25</td><td>Trolls and their chieftain</td></tr>
+<tr><td>Sunken Crypt</td><td>45</td><td>Mummies, sand serpents and an undead pharaoh</td></tr>
+</table>
+<p>The chest at the end only opens when the dungeon is cleared, and its loot is for the whole group. If you die inside, you lose experience but no items, and you come back at the entrance.</p>`},
+{id:"secret-chests", cat:"Hunting", t:"Secret chests", k:"secret chest hidden treasure quest chest island explore",
+ r:["dungeons","achievements","events"], h:`
+<p>Secret chests are hidden all over the islands. Each character can open each one once, and its reward depends on your level. They glow with particles of their colour until you have opened them. Quest chests in dungeons always give the same item, once per character.</p>`},
+{id:"drome", cat:"Hunting", t:"The Drome", k:"drome kalen waves season tokens ranking modifiers challenge",
+ r:["pvp","events","highscores"], h:`
+<p><b>Kalen</b>, the drome master in Aldermoor, sends brave souls into the Drome: waves of monsters, each one harder than the last, with a boss every 10 waves. You fight alone, and dying in the Drome costs you nothing. Drome monsters give no experience and no loot.</p>
+<p>Each <b>season</b> lasts two weeks and has two modifiers that make it harder, such as stronger, faster or more dangerous monsters, or less healing. When the season ends, everyone receives <b>Drome Tokens</b> by mail for their best wave, and the best fighters of the ranking get more. Ask Kalen about the <i>ranking</i>.</p>
+<p>Kalen trades the tokens for rare decorations for your house. Tokens are bound to your character.</p>`},
+// ---------------------------------------------------------------- World and activities
+{id:"npcs", cat:"World and activities", t:"Talking to NPCs", k:"npc talk keywords hi trade job name shop buy sell rashid merchant",
+ r:["first-steps","market","bank"], h:`
+<p>Click an NPC to talk to it. Its answers show the topics you can ask about; click them or type them. Common ones are <i>name</i>, <i>job</i> and <i>trade</i>. NPCs who trade open a shop window where you can buy and sell.</p>
+<p>Some NPCs know things about others. A travelling merchant called <b>Rashid</b>, for example, buys fine equipment and pays better than anyone, but he never stays long in one town. Someone in Aldermoor always knows where he is today.</p>`},
+{id:"trade-packs", cat:"World and activities", t:"Trade packs", k:"trade pack packs merchant town demand distance table carry",
+ r:["market","pvp","death"], h:`
+<p>In each town there is a pack table where you can make that town's trade packs, if you bring the ingredients and pay the gold. The pack goes on your back and makes you <b>30% slower</b>.</p>
+<p>Carry it to <b>another</b> town and sell it to a pack merchant. The farther the town, the more it pays (up to four times), but each sale lowers that town's demand by 5% (down to 50%), and demand recovers 10% every hour. Press <b>K</b> to see what every town pays right now.</p>
+<p>If you die, your pack falls to the floor and anyone can pick it up and sell it. You can also put it down on purpose next to you.</p>`},
+{id:"fishing", cat:"World and activities", t:"Fishing", k:"fishing rod worms fish trout perch pike tom auto fish",
+ r:["skills","cooking"], h:`
+<p>Buy a fishing rod and worms from Tom, then use the rod on water up to 7 squares away. Each cast uses a worm and raises your fishing skill. With fishing 0 you catch something 6% of the time; with fishing 77 or more, half the time. Most catches are fish, but you can also get trout, perch and, rarely, pike.</p>
+<p>You can also fish automatically: the rod keeps casting every 2.5 seconds while you have worms.</p>`},
+{id:"training", cat:"World and activities", t:"Training", k:"train training exercise weapon dummy statue offline skill",
+ r:["skills","houses"], h:`
+<p><b>Exercise weapons</b> (sold by the blacksmith: 20,000 gold for 500 charges, or 70,000 for a durable one with 1,800) train a skill much faster than fighting. Click a training dummy, or use the weapon within 7 squares of one. Every 2 seconds it uses a charge. Exercise rods and wands train magic level. A dummy in your own house gives 10% more. Training gives no experience, and it stops if you move or attack.</p>
+<p><b>Offline training</b>: click next to a training statue, confirm and log out. When you come back (after at least 10 minutes), the skill you chose has risen at half the speed of an exercise weapon; melee and distance training also raise shielding. You can train offline for up to 12 hours, and that time refills while you are not training offline.</p>`},
+{id:"houses", cat:"World and activities", t:"Houses", k:"house houses buy rent furniture invite guests carpenter door",
+ r:["hirelings","bank","training"], h:`
+<p>From level <b>10</b> you can buy a house, one per account. Stand next to its door and press <b>T</b>. The price is 1,000 gold per square, paid from your bank, and every week you pay 5% of it as rent. If you cannot pay, you have 3 days before you lose the house.</p>
+<p>Put furniture in it (the carpenter sells it), and add friends to your guest list so they can come in. A training dummy in your house gives 10% more training.</p>`},
+{id:"hirelings", cat:"World and activities", t:"Hirelings", k:"hireling contract banker steward trader cook house npc",
+ r:["houses","cooking","store","bank"], h:`
+<p>A hireling is an NPC who lives in your house. Buy a <b>Hireling Contract</b> in the store and double-click it inside your house, next to you. Hirelings can learn jobs, also bought in the store:</p>
+<ul>
+<li><b>Banker</b>: your bank (<i>bank</i>).</li>
+<li><b>Steward</b>: your depot (<i>stash</i>).</li>
+<li><b>Trader</b>: buys and sells what the NPCs do (<i>trade</i>).</li>
+<li><b>Cook</b>: a special dish at random for 15,000 gold (<i>cook</i>).</li>
+</ul>
+<p>Your guests can use them too, each with their own bank and depot. Say <i>leave</i> to turn the hireling back into a contract. If you lose the house, the contract comes to you by mail.</p>`},
+// ---------------------------------------------------------------- Economy
+{id:"bank", cat:"Economy", t:"Bank and gold", k:"bank banker gold platinum crystal coins deposit withdraw transfer balance pay with bank",
+ r:["mail","trade","market","houses"], h:`
+<p>Talk to a banker and say <i>balance</i>, <i>deposit 500</i> (or <i>deposit all</i>), <i>withdraw 200</i> or <i>transfer 1000 to Name</i>. Transfers arrive even if the other player is offline.</p>
+<p>With <b>Pay with bank</b> turned on, anything you cannot pay with the coins you carry (shops, spells, mail, trades) is taken from your bank.</p>`},
+{id:"mail", cat:"Economy", t:"Mail and depot", k:"mail mailbox letter parcel depot send items",
+ r:["bank","market","trade","bound-items"], h:`
+<p>At any mailbox you can read your letters, take their items and write new ones. A letter can carry a parcel of up to 6 items and costs 5 gold plus 2 gold per item. Letters never expire. Gold does not travel by mail: use a bank transfer.</p>
+<p>Your <b>depot</b> is your safe storage: what you keep there is never lost when you die.</p>`},
+{id:"trade", cat:"Economy", t:"Trading with players", k:"trade player safe offer accept exchange",
+ r:["market","bank","bound-items"], h:`
+<p>Choose <b>Trade</b> in another player's menu. Each of you puts up to 8 items and an amount of gold in your offer. When both of you press <b>Accept</b>, everything changes hands at once, as long as you can both carry what you receive. If anything changes, both acceptances are removed. The trade is cancelled if you move more than 10 squares apart.</p>`},
+{id:"market", cat:"Economy", t:"Market", k:"market sell buy offer price average fee anonymous",
+ r:["trade","bank","mail","hunt-analyzer"], h:`
+<p>Open the market with <b>P</b>, from anywhere. Put items from your backpack or depot up for sale; publishing an offer costs 1% of the price (at least 20 gold), paid from your bank. Buyers pay from their bank and receive the items by mail, and the gold goes to the seller's bank.</p>
+<p>Offers are anonymous and last 30 days; if they expire or you cancel them, the items come back by mail. The market shows the average price of the last 30 days.</p>`},
+// ---------------------------------------------------------------- Social
+{id:"party", cat:"Social", t:"Party and raid", k:"party group raid shared experience loot invite leader",
+ r:["levels","loot","dungeons","guilds"], h:`
+<p>A <b>party</b> has up to 5 players and a <b>raid</b> up to 10. Members within 30 squares on the same floor share experience and loot, and each extra member gives +10% experience (up to +40%). Quest and task kills count for everyone, at any distance.</p>
+<p>The party has its own chat tab, and you can see where each member is on the map.</p>`},
+{id:"guilds", cat:"Social", t:"Guilds", k:"guild master found leader vice member emblem chat",
+ r:["party","chat","store"], h:`
+<p>Found a guild with the <b>Guild Master</b> for 10,000 gold. A guild has a Leader, Vice Leaders and Members, up to 100 in total, and its own chat channel. Press <b>U</b> to manage it. The leader can buy an emblem in the store that appears next to the guild's name for all its members.</p>`},
+{id:"chat", cat:"Social", t:"Chat and friends", k:"chat channels local world trade party guild friends ignore vip report",
+ r:["guilds","party"], h:`
+<p>Press <b>Enter</b> to write. There are channels for <b>Local</b>, <b>World</b>, <b>Trade</b>, <b>Party</b> and <b>Guild</b>, and private messages.</p>
+<p>Your friends list (<b>F</b>) tells you when your friends log in or out. Players on your ignore list cannot talk to you or send you invitations. If someone breaks the rules, report them from their menu.</p>`},
+{id:"achievements", cat:"Social", t:"Achievements", k:"achievements points secret outfit title renowned",
+ r:["highscores","outfits","tasks"], h:`
+<p>Press <b>Y</b> to see your achievements: progress, hunting, dungeons and quests, secrets, events, commerce, social and exploration. Secret ones show as "???" until you get them. Achievement points unlock rewards: an outfit at 100 points, the title <i>Renowned</i> at 200 and another outfit at 400.</p>`},
+{id:"highscores", cat:"Social", t:"Highscores", k:"highscores ranking experience magic level skills achievements charm points fishing",
+ r:["achievements","levels","skills"], h:`
+<p>Press <b>Z</b> to see the best characters of the server by experience, magic level, each fighting skill, achievement points, charm points and fishing.</p>`},
+// ---------------------------------------------------------------- Events
+{id:"events", cat:"Events and rewards", t:"Weekly events", k:"weekly event arena treasure hunt memory simon slide lights minigame medals ranking",
+ r:["pvp","daily-reward","battle-pass","drome"], h:`
+<p>Every week, from Monday to Sunday, there is a different event. Press <b>V</b> to see this week's. Events earn you medals, and the top 3 of the weekly ranking get extra medals by mail.</p>
+<ul>
+<li><b>Arena</b>: join the queue from anywhere; players enter in groups, each group in its own arena, and fight all against all, with no skulls and nothing to lose. The last one standing wins, and every player you defeat gives you medals.</li>
+<li><b>Treasure Hunt</b>: chests are hidden around the world, and your minimap shows roughly where. New ones keep appearing all week.</li>
+<li><b>Minigames</b>: Memory, Simon, Slide puzzle and Lights out, each with levels that get harder.</li>
+</ul>`},
+{id:"daily-reward", cat:"Events and rewards", t:"Daily reward", k:"daily reward streak login bonus",
+ r:["events","prey","battle-pass"], h:`
+<p>Once a day you can collect a reward, from anywhere. The day changes at <b>10:00</b> (Madrid time). Rewards follow a 7-day cycle: gold, potions, an hour of +50% experience, gems and Prey Wildcards. Your streak counts the days in a row; if you miss a day, it starts again. Anything that does not fit in your backpack comes by mail.</p>`},
+{id:"battle-pass", cat:"Events and rewards", t:"Battle pass", k:"battle pass season missions points levels rewards premium free",
+ r:["events","store","dungeons"], h:`
+<p>Press <b>B</b> to open the battle pass. Each season has missions (kill monsters, finish quests, complete dungeons) that give points, and every 100 points is a new level with rewards. The free row is for everyone; the premium row needs the Premium Battle Pass from the store. Rewards you do not collect before the season ends are sent to you by mail.</p>`},
+// ---------------------------------------------------------------- Store and account
+{id:"gems", cat:"Store and account", t:"Gems", k:"gems buy chest real money packs account",
+ r:["store","bound-items"], h:`
+<p>Gems are the store's currency, shared by all the characters of your account. You buy them on the <a href="buy.html">Gems</a> page: each pack arrives as a <b>gem chest</b> in the backpack of the character you are playing with. Use the chest and its gems are added to your account.</p>
+<p>Gem chests are bound to your account. Gems cannot be earned by playing (except a few from the daily reward), given to other players or exchanged for gold.</p>`},
+{id:"store", cat:"Store and account", t:"The store", k:"store shop gems xp boost aura trail title name color name change hireling prey slot potions",
+ r:["gems","hirelings","outfits","battle-pass"], h:`
+<p>Press <b>G</b> to open the store. It sells:</p>
+<ul>
+<li><b>Looks</b>: auras, trails, titles and name colours. They only change how you look.</li>
+<li><b>Boosts</b>: XP Boost (+50% experience from monsters for 1 hour), packs of 10 strong health or mana potions (up to 3 a day) and a permanent third prey slot.</li>
+<li><b>Hirelings</b>: the contract and the jobs.</li>
+<li><b>Name and guild</b>: name changes and guild emblems.</li>
+<li><b>Battle pass</b>: Premium and Premium+ (with 10 extra levels).</li>
+</ul>`},
+{id:"bot", cat:"Store and account", t:"The built-in bot", k:"bot cavebot healing auto targeting route profile pause alarms",
+ r:["hunt-analyzer","spells","controls"], h:`
+<p>Ysendor has its own bot, allowed for everyone. Press <b>X</b> to open it. It does what you would do yourself, and the server checks every action:</p>
+<ul>
+<li>healing yourself and your party, choosing targets and attacking with your spells and runes, keeping your distance;</li>
+<li>buffs, eating, refilling ammunition, changing coins and picking up good loot;</li>
+<li>alarms;</li>
+<li><b>cavebot</b>: walks a route you record, stops to fight and loot, and stops with a beep if it gets stuck.</li>
+</ul>
+<p>Your profiles are saved with your character. The <b>Pause</b> key stops everything at once. Any other bot or program that plays for you is forbidden.</p>`},
+{id:"account", cat:"Store and account", t:"Account and safety", k:"account password email characters delete name rules ban report",
+ r:["gems","chat"], h:`
+<p>An account can have up to 10 characters. Use a real email: it is the only way to recover your password. Never share your password; our team will never ask for it.</p>
+<p>You can delete your account from the character list; it is erased after 7 days, and you can cancel during that time. Read the <a href="terms.html">Terms of Use</a> to know the rules of the game.</p>`},
+];
+
+// ---------------------------------------------------------------- funcionamiento
+const porId = Object.fromEntries(A.map(a => [a.id, a]));
+const cats = [...new Set(A.map(a => a.cat))];
+const $ = s => document.querySelector(s);
+const sinAcentos = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const textoPlano = h => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+A.forEach(a => a.plano = textoPlano(a.h));
+
+function indice(actual) {
+  $("#indice").innerHTML = cats.map(c => `<h4>${c}</h4>` +
+    A.filter(a => a.cat === c).map(a => `<a href="#${a.id}"${a.id === actual ? ' class="actual"' : ""}>${a.t}</a>`).join("")).join("");
+}
+
+function mostrar(id) {
+  const a = porId[id] || A[0];
+  $("#resultados").hidden = true;
+  $("#articulo").hidden = false;
+  $("#articulo").innerHTML = `<p class="pequeño" style="margin:0">${a.cat}</p><h2>${a.t}</h2>${a.h}`;
+  const rel = (a.r || []).map(i => porId[i]).filter(Boolean);
+  $("#relacionados").innerHTML = rel.length ? `<h3 class="fell">Related</h3><div class="chips">${rel.map(r => `<a href="#${r.id}">${r.t}</a>`).join("")}</div>` : "";
+  document.title = `${a.t} · Ysendor Guide`;
+  indice(a.id);
+}
+
+function buscar(q) {
+  const p = sinAcentos(q).split(/\s+/).filter(Boolean);
+  if (!p.length) { mostrar(location.hash.slice(1)); return; }
+  const res = A.map(a => {
+    const t = sinAcentos(a.t), k = sinAcentos(a.k), x = sinAcentos(a.plano);
+    let n = 0;
+    for (const w of p) {
+      if (!(t.includes(w) || k.includes(w) || x.includes(w))) return null;
+      n += (t.includes(w) ? 10 : 0) + (k.includes(w) ? 4 : 0) + (x.includes(w) ? 1 : 0);
+    }
+    return { a, n };
+  }).filter(Boolean).sort((x, y) => y.n - x.n);
+  $("#articulo").hidden = true;
+  $("#relacionados").innerHTML = "";
+  const r = $("#resultados");
+  r.hidden = false;
+  r.innerHTML = `<h2>Search</h2><p class="pequeño">${res.length ? res.length + (res.length === 1 ? " topic" : " topics") + " found" : "Nothing found. Try another word."}</p>` +
+    res.map(({ a }) => {
+      const x = sinAcentos(a.plano), i = Math.max(0, x.indexOf(p[0]) - 60);
+      const trozo = (i > 0 ? "…" : "") + a.plano.slice(i, i + 170) + (i + 170 < a.plano.length ? "…" : "");
+      return `<a class="resultado" href="#${a.id}"><b>${a.t}</b> <span class="pequeño">${a.cat}</span><br>${trozo}</a>`;
+    }).join("");
+}
+
+$("#buscar").addEventListener("input", e => buscar(e.target.value));
+window.addEventListener("hashchange", () => {
+  $("#buscar").value = ""; mostrar(location.hash.slice(1)); window.scrollTo(0, 0);
+  if (matchMedia("(max-width:820px)").matches) $("#temas").open = false;
+});
+if (matchMedia("(max-width:820px)").matches) $("#temas").open = false;
+mostrar(location.hash.slice(1));
+</script>
+</body>
+</html>

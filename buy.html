@@ -20,13 +20,14 @@
 <a href="index.html#world">The World</a>
 <a href="index.html#vocations">Vocations</a>
 <a href="index.html#news">Chronicles</a>
+<a href="guide.html">Guide</a>
 <a href="buy.html">Gems</a>
 <a href="index.html#download"><b>Download</b></a>
 </nav>
 </header>
 <main class="legal" style="max-width:980px">
 <h1>Buy Gems</h1>
-<p>Gems buy cosmetics, the premium battle pass and other extras in the in-game store (key <b>G</b>). They belong to your <b>account</b>, so every character on it can use them.</p>
+<p>Gems buy cosmetics, the premium battle pass and other extras in the in-game store (key <b>G</b>). Each pack is a chest of gems that arrives in your character's backpack: open it and its gems are added to your <b>account</b>, so every character on it can use them.</p>
 
 <!-- PAGOS: pega aquí los 6 Payment Links de Stripe (https://buy.stripe.com/...), en el orden de los paquetes. -->
 <script>
@@ -47,20 +48,20 @@ const PAYMENT_LINKS = [
 
 <h2>2. Choose a pack</h2>
 <div class="paquetes">
-<button type="button" class="paquete" data-pack="0"><span class="fell nombre">Gem Pouch</span><span class="gems">500 gems</span><span class="extra">&nbsp;</span><span class="precio">5 €</span></button>
-<button type="button" class="paquete" data-pack="1"><span class="fell nombre">Gem Bag</span><span class="gems">1,050 gems</span><span class="extra">+5% bonus</span><span class="precio">10 €</span></button>
-<button type="button" class="paquete" data-pack="2"><span class="fell nombre">Gem Sack</span><span class="gems">2,750 gems</span><span class="extra">+10% bonus</span><span class="precio">25 €</span></button>
-<button type="button" class="paquete" data-pack="3"><span class="fell nombre">Gem Chest</span><span class="gems">5,750 gems</span><span class="extra">+15% bonus</span><span class="precio">50 €</span></button>
-<button type="button" class="paquete" data-pack="4"><span class="fell nombre">Gem Vault</span><span class="gems">12,000 gems</span><span class="extra">+20% bonus</span><span class="precio">100 €</span></button>
-<button type="button" class="paquete" data-pack="5"><span class="fell nombre">Gem Treasure</span><span class="gems">25,000 gems</span><span class="extra">+25% bonus</span><span class="precio">200 €</span></button>
+<button type="button" class="paquete" data-pack="0"><img class="cofre" src="cofre1.webp" alt="" width="150" height="120"><span class="fell nombre">Gem Pouch</span><span class="gems">500 gems</span><span class="extra">&nbsp;</span><span class="precio">5 €</span></button>
+<button type="button" class="paquete" data-pack="1"><img class="cofre" src="cofre2.webp" alt="" width="150" height="120"><span class="fell nombre">Gem Bag</span><span class="gems">1,050 gems</span><span class="extra">+5% bonus</span><span class="precio">10 €</span></button>
+<button type="button" class="paquete" data-pack="2"><img class="cofre" src="cofre3.webp" alt="" width="150" height="120"><span class="fell nombre">Gem Sack</span><span class="gems">2,750 gems</span><span class="extra">+10% bonus</span><span class="precio">25 €</span></button>
+<button type="button" class="paquete" data-pack="3"><img class="cofre" src="cofre4.webp" alt="" width="150" height="120"><span class="fell nombre">Gem Chest</span><span class="gems">5,750 gems</span><span class="extra">+15% bonus</span><span class="precio">50 €</span></button>
+<button type="button" class="paquete" data-pack="4"><img class="cofre" src="cofre5.webp" alt="" width="150" height="120"><span class="fell nombre">Gem Vault</span><span class="gems">12,000 gems</span><span class="extra">+20% bonus</span><span class="precio">100 €</span></button>
+<button type="button" class="paquete" data-pack="5"><img class="cofre" src="cofre6.webp" alt="" width="150" height="120"><span class="fell nombre">Gem Treasure</span><span class="gems">25,000 gems</span><span class="extra">+25% bonus</span><span class="precio">200 €</span></button>
 </div>
 
 <h2>3. Pay</h2>
-<label class="acepto"><input id="acepto" type="checkbox"><span>I ask for my gems to be delivered right away, and I understand that once they are delivered I lose my 14-day right of withdrawal (<a href="terms.html">Terms of Use</a>, section 4).</span></label>
+<label class="acepto"><input id="acepto" type="checkbox"><span>I ask for my gem chest to be delivered right away, and I understand that once they are delivered I lose my 14-day right of withdrawal (<a href="terms.html">Terms of Use</a>, section 4).</span></label>
 <p id="resumen" class="pequeño" style="font-style:normal"></p>
 <button id="pagar" type="button" class="boton" disabled>Pay with Stripe</button>
 <p id="errorPago" class="error" hidden></p>
-<p class="pequeño">Payments are processed securely by Stripe; we never see your card details. Prices include VAT. Your gems arrive in your account within a minute after paying; if you are playing, you will see a message in the game.</p>
+<p class="pequeño">Payments are processed securely by Stripe; we never see your card details. Prices include VAT. Your gem chest arrives in your backpack within a minute after paying (or the next time you log in); open it in the game to add the gems to your account.</p>
 </main>
 <script>
 (function () {
@@ -113,7 +114,7 @@ const PAYMENT_LINKS = [
 <nav>
 <a href="terms.html">Terms of Use</a>
 <a href="privacy.html">Privacy Policy</a>
-<a href="mailto:tarsisonline@gmail.com">Contact</a>
+<a href="mailto:ysendoronline@gmail.com">Contact</a>
 </nav>
 </footer>
 </div>
