@@ -1,8 +1,8 @@
 {
-    "version": "0.1.1",
-    "zip": "https://github.com/Patrichicle/tarsis-web/releases/download/v0.1.1/Ysendor-0.1.1.zip",
-    "tamano": 600051437,
-    "sha256": "c6057e119fc956a46afb0d3041f793c1303277cd83165f67e1ba56fd534deb2f",
+    "version": "0.1.2",
+    "zip": "https://github.com/Patrichicle/tarsis-web/releases/download/v0.1.2/Ysendor-0.1.2.zip",
+    "tamano": 736908868,
+    "sha256": "892185c76497d49e621632df3b1a9a7969470491f8741156c7acb4d5e8f20e94",
     "servidor": "95.17.146.235:7770",
     "estado": 7771,
     "launcher": "1.0.0",
@@ -45,18 +45,18 @@
         },
         {
             "r": "Ysendor_Data/boot.config",
-            "h": "abd7673cc2c8240eb8cb8f35d34910d741f0de582688d0a4cf291681ad67b80b",
+            "h": "73f54033db12a4e43b4002dcdfbc8cc018bbe8daf9eec60a7e5abce9ab37732a",
             "t": 156
         },
         {
             "r": "Ysendor_Data/globalgamemanagers",
-            "h": "77b5d0024d8be48fc439a843a5b9c2a77bef8faaf648b5db8964ee3c7b41d850",
-            "t": 476628
+            "h": "646bd5810d034b0b2b70ce9c425381b1ae7b50d320826c5e19c2b88c44d4546c",
+            "t": 726820
         },
         {
             "r": "Ysendor_Data/globalgamemanagers.assets",
-            "h": "88081f046947ff5a32852a5a328efd0ac3eabe7abd48e87fafa574bd958970ce",
-            "t": 1145256
+            "h": "763bed89efb00e799ebb94d688948227470a25c6f8fd916ec501bf0f95be478f",
+            "t": 1145464
         },
         {
             "r": "Ysendor_Data/globalgamemanagers.assets.resS",
@@ -65,17 +65,17 @@
         },
         {
             "r": "Ysendor_Data/level0",
-            "h": "7c5c957b7f1e6d5e64d7ce12fe5979cbd8a18a1d32185ca1153efd57fd58045b",
-            "t": 70611904
+            "h": "543753b8b72dd3e0946046e171f1799adc93e9f3dda5647eb460d9661138ff96",
+            "t": 52862672
         },
         {
             "r": "Ysendor_Data/level0.resS",
-            "h": "05b35f831bd92174a7bfd4e1a73fab6114bf62c372266a5f57bc645d06190ee6",
-            "t": 579556912
+            "h": "3a125f5e03946edce96a700fcb6b70bbeaccad99ffa98f762472fb3951daa94e",
+            "t": 436185168
         },
         {
             "r": "Ysendor_Data/level1",
-            "h": "3e2d08068876390575b170243e2fec2b07a55b944de33b24055c5e0978118eb4",
+            "h": "95e0e7f79a99d9153bf1b6d0841edecfe8f3a25f202f277931937b4e59155677",
             "t": 747980
         },
         {
@@ -85,48 +85,48 @@
         },
         {
             "r": "Ysendor_Data/level2",
-            "h": "b438020543f4fbe5d4a77572b3edb1e967dc742cbdbf36fd73563fc537e7d2f2",
+            "h": "21ced42ed251a1414c599861783021f112bcd69ef05a5b45a48948e875c39d1f",
             "t": 28255856
         },
         {
             "r": "Ysendor_Data/level3",
-            "h": "5697510938604626c383d9fd7cb1fe5663f09e0c34139adb9c120acda6a14c68",
+            "h": "bc962339ea21fa2550dd2d80d78ac996a18b5cce59081c10d011de5fb8f43c96",
             "t": 34177936
         },
         {
             "r": "Ysendor_Data/level4",
-            "h": "aefe0908db16ff7ad6bbff7d77f5c8b13145e864955a83f15870e153b0835db9",
+            "h": "73f33976fede337e95604b564a6e843131c7b904d77b0b573427b7aad14aaa07",
             "t": 39477168
         },
         {
             "r": "Ysendor_Data/level5",
-            "h": "75deddd094af1bb3ac12b09432d081c1afbe211d86e0d9ceb7cef97cd1df2e8a",
+            "h": "5b382d4b79123bd4e1c6a24b228eb922cd02e8309de44bc8020169e8f3619628",
             "t": 4328688
         },
         {
             "r": "Ysendor_Data/level6",
-            "h": "ba7812c87280b9259868e5bb7b9727012f7a797cba1d23a6a332b4cb899b2846",
-            "t": 1782332
+            "h": "301bfbc09ee501926328432a4c330ca36f869cda6b2b86780b8a9dd374d1cfdb",
+            "t": 9115908
         },
         {
             "r": "Ysendor_Data/level6.resS",
-            "h": "f8e13df9ddf590edb7b8fcf591092bf1e5fcdfc67a13902bca65d257d7c5c1c4",
-            "t": 17854048
+            "h": "53b4029255dabbd4dc45a7bf9de48b85b2f1961617807746554124e62b2cc769",
+            "t": 95887040
         },
         {
             "r": "Ysendor_Data/level7",
-            "h": "25a949bba7541df129a7f72514d73210441661a12099dbd2b382720dca2de6e1",
+            "h": "4a71de46b26dccdd9186e2829a5993f87818c38bf3dcd272c1c1844bd145e8d9",
             "t": 2350208
         },
         {
             "r": "Ysendor_Data/resources.assets",
-            "h": "b5311b3b68a75878630e0f50b8049b9225a2483db2fb9a91adaaec92bccaecbf",
-            "t": 10210184
+            "h": "839634068fa04e7db258b1106d9e245cb7b61e80a17aece70b13397d1403a228",
+            "t": 218151368
         },
         {
             "r": "Ysendor_Data/resources.assets.resS",
-            "h": "2a891e9f50c7a93713dad2565fffa1122fdfd5979ca3ab0458b162cffde04c4c",
-            "t": 7362832
+            "h": "61b8ccd244f29aebc82244fb127a0fff6030a2c5848e848327720cff573c560e",
+            "t": 22611632
         },
         {
             "r": "Ysendor_Data/resources.resource",
@@ -145,13 +145,13 @@
         },
         {
             "r": "Ysendor_Data/sharedassets0.assets",
-            "h": "ad57fd219ced4535986e25c731f90e7dc9a598ae9614361c0c0ed7aef139689e",
-            "t": 88660228
+            "h": "9d1fbf632f0c90959763f7c3f2d1433ae8dfb4a669b6a7d01a4408e0e1417371",
+            "t": 281210276
         },
         {
             "r": "Ysendor_Data/sharedassets0.assets.resS",
-            "h": "b8fd8a3622eb545d78630d7ac5b90e79a0da6e1b6e038d7b89f1653bdaf32ea8",
-            "t": 206930208
+            "h": "301da4ee0a6082baa2a86eb6bba8c9221c344813e46bb3d39db5ec487c5089d3",
+            "t": 371426864
         },
         {
             "r": "Ysendor_Data/sharedassets0.resource",
@@ -160,37 +160,37 @@
         },
         {
             "r": "Ysendor_Data/sharedassets1.assets",
-            "h": "bcc2df72eb92f52ea3893c7c4b11c5e422bc448fc8393b9b92b0fb8210ba965b",
+            "h": "e0443c07c05ef4244434965efc98363e5700201df80572114d13d35f036b7022",
             "t": 2135188
         },
         {
             "r": "Ysendor_Data/sharedassets2.assets",
-            "h": "84c0d6ba1f4d9cf3f37774024f20aedc0a734952694fa58c80c99d2a3784772c",
+            "h": "0b38c1d4861e3f21f2170127bbc2995ecdd4da1d31b898c5dd09fd0797a1dacf",
             "t": 17920
         },
         {
             "r": "Ysendor_Data/sharedassets3.assets",
-            "h": "f12d671ffe9dada825609ed89a583a99c5de6138f7c7c2533324c3c6c757e07f",
+            "h": "a1144d44fa0a7c108d801ef06a8189b9bcf669009e0aa3d4cbf31c3dda73efd6",
             "t": 9552
         },
         {
             "r": "Ysendor_Data/sharedassets4.assets",
-            "h": "cd933f84e0b02cb8c57a1df04ff7d978ce2321d10eccbeef06b89091a2451bc5",
-            "t": 10284
+            "h": "19e4397d5877ee3a95da9440f062af0de5d48dc34863345ab61272804c003978",
+            "t": 11804
         },
         {
             "r": "Ysendor_Data/sharedassets5.assets",
-            "h": "3b33af33655043e561df45962192f73087edaa0d2f284ed4eecfe8d95246ec7f",
+            "h": "028943319d8dc8d2c977e7b0006dde001506eefab58da27e0d8b154b5da5b590",
             "t": 5696
         },
         {
             "r": "Ysendor_Data/sharedassets6.assets",
-            "h": "b470dbee35df1fb595333caa8332e171da6fb09b7b06c42b081f5d2b270d0d3f",
-            "t": 16988
+            "h": "eba3ee4055c2c5fc83e754fceedadde81f03330a1f2a08b28a727cb4bbf5a772",
+            "t": 49036
         },
         {
             "r": "Ysendor_Data/sharedassets7.assets",
-            "h": "b85c70c4401a24c3fa77128632bd25be315d03b616fd15bda8fa6d7b2fac76fe",
+            "h": "76d1acab975cdd437a982edbdea3d08a5fa4776c9a8ebb4b34abbe5d1ad5750f",
             "t": 9120
         },
         {
@@ -205,8 +205,8 @@
         },
         {
             "r": "Ysendor_Data/Managed/Assembly-CSharp.dll",
-            "h": "9f71af15abd696a960c6771ec7ba6e21b0d841ffdd756b08ef84bcc1ee1fcded",
-            "t": 1578496
+            "h": "1f71b612ebe6817621f8d70c583abd6d9a91676c5a5314444ab0ad4a157fd939",
+            "t": 1607680
         },
         {
             "r": "Ysendor_Data/Managed/BeziSidekickUnity.Runtime.dll",

@@ -81,3 +81,8 @@ button.boton{font-family:inherit;cursor:pointer}
  .adorno{padding:0 20px}
  h2{font-size:36px}
 }
+
+/* noticias: cada una con su foto */
+.noticia{border-bottom:1px dashed #b8955e;padding-bottom:20px;margin-bottom:26px}
+.noticia:last-child{border-bottom:0;margin-bottom:0}
+.foto-noticia{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border:1px solid #8a6a3f;margin:0 0 12px;box-shadow:0 4px 12px rgba(60,30,10,.25)}
