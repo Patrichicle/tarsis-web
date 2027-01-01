@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki · Ysendor</title>
+<meta name="description" content="The Ysendor wiki: every item, creature, quest, NPC, hunting ground and outfit of the game.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Wiki (los datos salen de wiki/datos.json, que exporta el juego: Tools > Web > Exportar wiki) */
+.ficha{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start;margin-bottom:10px}
+.ficha .icono{width:96px;height:96px}
+.icono{object-fit:contain;image-rendering:auto;background:#e6d5b0;border:1px solid #c4a575}
+.mini{width:32px;height:32px;vertical-align:middle;margin-right:8px}
+.sinicono{display:inline-block;width:32px;height:32px;vertical-align:middle;margin-right:8px;background:#e6d5b0;border:1px solid #c4a575}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 18px;margin:8px 0 6px;font-size:18px}
+.datos b{display:block;font-size:15px;color:#6b4f2e;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.lista-wiki{list-style:none;padding:0;margin:0}
+.lista-wiki li{padding:6px 0;border-bottom:1px dashed #c4a575;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lista-wiki li .der{margin-left:auto;color:#6b4f2e;font-size:17px}
+.estrellas{color:#7a2e1c;letter-spacing:2px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.filtros a{padding:4px 12px;border:1px solid #8a6a3f;background:#f3e7cc;text-decoration:none;font-size:16px;color:#3b2a1a}
+.filtros a.actual{background:#7a2e1c;color:#f6ead0;border-color:#5a1f12}
+.portada{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px}
+.portada a{display:block;padding:18px;border:1px solid #8a6a3f;background:#f3e7cc;text-decoration:none;color:#3b2a1a}
+.portada a:hover{background:#e6d5b0}
+.portada a b{display:block;font-family:'IM Fell English SC',serif;font-weight:400;font-size:26px;color:#5a1f12}
+.vacio{font-style:italic;color:#6b4f2e}
+.cita{font-style:italic;border-left:3px solid #b8955e;padding-left:12px;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="marco">
+<header>
+<a class="logo fell" href="index.html"><img src="icono.webp" alt="" width="48" height="48" style="border-radius:10px">Ysendor</a>
+<nav>
+<a href="index.html#world">The World</a>
+<a href="index.html#vocations">Vocations</a>
+<a href="index.html#news">Chronicles</a>
+<a href="guide.html">Guide</a>
+<a href="wiki.html">Wiki</a>
+<a href="buy.html">Gems</a>
+<a href="index.html#download"><b>Download</b></a>
+</nav>
+</header>
+<main class="guia">
+<aside class="guia-lado">
+<input id="buscar" class="campo" type="search" placeholder="Search the wiki..." autocomplete="off">
+<div id="indice">
+<h4>Wiki</h4>
+<a href="#/">Home</a>
+<a href="#/items">Items</a>
+<a href="#/creatures">Creatures</a>
+<a href="#/bosses">Bosses</a>
+<a href="#/quests">Quests</a>
+<a href="#/npcs">NPCs</a>
+<a href="#/hunting">Hunting grounds</a>
+<a href="#/dungeons">Dungeons</a>
+<a href="#/outfits">Outfits</a>
+</div>
+</aside>
+<div class="guia-cuerpo" id="cuerpo"><p class="vacio">Loading the wiki...</p></div>
+</main>
+<footer>
+<span>© 2026 Ysendor</span>
+<nav>
+<a href="terms.html">Terms of Use</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="mailto:ysendoronline@gmail.com">Contact</a>
+</nav>
+</footer>
+</div>
+<script>
+(function(){
+"use strict";
+let D = null;
+const cuerpo = document.getElementById("cuerpo"), buscar = document.getElementById("buscar");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const num = n => Number(n).toLocaleString("en-US");
+const por = (l, k) => { const m = {}; l.forEach(x => m[x[k]] = x); return m; };
+let O, M, N, Q, Z, F;
+
+// relaciones: quién suelta, vende, compra, da... cada cosa
+const rel = { suelta: {}, vende: {}, compra: {}, premio: {}, pide: {}, zonaDe: {}, matar: {}, misionesNPC: {}, misionesOutfit: {} };
+const add = (m, k, v) => (m[k] = m[k] || []).push(v);
+
+function preparar() {
+  O = por(D.objetos, "id"); M = por(D.monstruos, "id"); N = por(D.npcs, "id"); Q = por(D.misiones, "id"); F = por(D.outfits, "id");
+  D.zonas.forEach(z => z.slug = slug(z.nombre)); Z = por(D.zonas, "slug");
+  D.monstruos.forEach(m => m.botin.forEach(b => add(rel.suelta, b.o, { m: m.id, p: b.p, min: b.min, max: b.max })));
+  D.npcs.forEach(n => n.tienda.forEach(a => { if (a.compra > 0) add(rel.vende, a.o, { n: n.id, precio: a.compra }); if (a.venta > 0) add(rel.compra, a.o, { n: n.id, precio: a.venta }); }));
+  D.misiones.forEach(q => {
+    q.objetos.forEach(o => add(rel.premio, o.o, q.id));
+    q.pasoObjeto.forEach(o => { if (o) add(rel.pide, o, q.id); });
+    q.pasoMonstruo.forEach(m => { if (m) add(rel.matar, m, q.id); });
+    add(rel.misionesNPC, q.npc, q.id);
+    if (q.npcFin && q.npcFin !== q.npc) add(rel.misionesNPC, q.npcFin, q.id);
+    if (q.outfit) add(rel.misionesOutfit, q.outfit, q.id);
+  });
+  D.zonas.forEach(z => { z.monstruos.forEach(m => add(rel.zonaDe, m, z.slug)); if (z.jefe) add(rel.zonaDe, z.jefe, z.slug); });
+}
+
+// ---------------- enlaces
+const icono = (o, grande) => o && o.icono ? `<img class="icono ${grande ? "" : "mini"}" src="wiki/${esc(o.icono)}" alt="" loading="lazy">` : (grande ? "" : `<span class="sinicono"></span>`);
+const lObj = id => { const o = O[id]; return o ? `${icono(o)}<a href="#/item/${esc(id)}">${esc(o.nombre)}</a>` : ""; };
+const lMon = id => { const m = M[id]; return m ? `<a href="#/creature/${esc(id)}">${esc(m.nombre)}</a>` : ""; };
+const lNPC = id => { const n = N[id]; return n ? `<a href="#/npc/${esc(id)}">${esc(n.nombre)}</a>` : ""; };
+const lQ = id => { const q = Q[id]; return q ? `<a href="#/quest/${esc(id)}">${esc(q.nombre)}</a>` : ""; };
+const lZ = s => { const z = Z[s]; return z ? `<a href="#/${z.mazmorra ? "dungeon" : "hunt"}/${esc(s)}">${esc(z.nombre)}</a>` : ""; };
+const lF = id => { const f = F[id]; return f ? `<a href="#/outfit/${esc(id)}">${esc(f.nombre)}</a>` : ""; };
+const estrellas = n => `<span class="estrellas" title="Difficulty ${n} of 4">${"★".repeat(n)}${"☆".repeat(Math.max(0, 4 - n))}</span>`;
+const prob = p => p >= 100 ? "always" : p >= 1 ? `${+p.toFixed(1)}%` : `${+p.toFixed(2)}%`;
+const lista = (items, vacio) => items.length ? `<ul class="lista-wiki">${items.map(i => `<li>${i}</li>`).join("")}</ul>` : `<p class="vacio">${vacio || "None."}</p>`;
+const dato = (t, v) => v === "" || v == null ? "" : `<div><b>${t}</b>${v}</div>`;
+const orden = (a, b) => a.localeCompare(b, "en");
+
+// ---------------- páginas
+function inicio() {
+  const c = (h, t, n) => `<a href="${h}"><b>${t}</b>${n}</a>`;
+  const bosses = D.monstruos.filter(m => m.jefe).length;
+  return `<h2>The Ysendor Wiki</h2>
+  <p>Everything about the isles: what each creature drops, where to sell your loot, how to get every outfit. Use the search box to find anything.</p>
+  <div class="portada">
+  ${c("#/items", "Items", num(D.objetos.length) + " items")}
+  ${c("#/creatures", "Creatures", num(D.monstruos.length - bosses) + " creatures")}
+  ${c("#/bosses", "Bosses", num(bosses) + " bosses")}
+  ${c("#/quests", "Quests", num(D.misiones.length) + " quests")}
+  ${c("#/npcs", "NPCs", num(D.npcs.length) + " characters")}
+  ${c("#/hunting", "Hunting grounds", num(D.zonas.filter(z => !z.mazmorra).length) + " areas")}
+  ${c("#/dungeons", "Dungeons", num(D.zonas.filter(z => z.mazmorra).length) + " dungeons")}
+  ${c("#/outfits", "Outfits", num(D.outfits.length) + " outfits")}
+  </div>
+  <p class="pequeño" style="margin-top:22px">Updated ${esc(D.fecha)}.</p>`;
+}
+
+function objetos(tipo) {
+  const tipos = [...new Set(D.objetos.map(o => o.tipo))].sort(orden);
+  const l = D.objetos.filter(o => !tipo || slug(o.tipo) === tipo).sort((a, b) => orden(a.nombre, b.nombre));
+  return `<h2>Items</h2>
+  <div class="filtros"><a href="#/items" class="${tipo ? "" : "actual"}">All</a>${tipos.map(t => `<a href="#/items/${slug(t)}" class="${slug(t) === tipo ? "actual" : ""}">${esc(t)}</a>`).join("")}</div>
+  ${lista(l.map(o => `${lObj(o.id)}<span class="der">${esc(o.tipo)}</span>`))}`;
+}
+
+function objeto(id) {
+  const o = O[id]; if (!o) return noHay();
+  const sueltan = (rel.suelta[id] || []).sort((a, b) => b.p - a.p).map(s => `${lMon(s.m)}<span class="der">${s.max > 1 ? `${s.min}-${s.max}, ` : ""}${prob(s.p)}</span>`);
+  const venden = (rel.vende[id] || []).sort((a, b) => a.precio - b.precio).map(s => `${lNPC(s.n)}<span class="der">${num(s.precio)} gold</span>`);
+  const compran = (rel.compra[id] || []).sort((a, b) => b.precio - a.precio).map(s => `${lNPC(s.n)}<span class="der">${num(s.precio)} gold</span>`);
+  const misiones = [...new Set([...(rel.premio[id] || []), ...(rel.pide[id] || [])])];
+  return `<div class="ficha">${icono(o, true) || `<span class="icono" style="width:96px;height:96px;display:block"></span>`}<div>
+  <h2>${esc(o.nombre)}</h2><p style="margin:4px 0">${esc(o.tipo)}${o.peso > 0 ? ` · ${o.peso.toFixed(2)} oz` : ""}</p></div></div>
+  ${o.desc ? `<p class="cita">${esc(o.desc)}</p>` : ""}
+  ${o.stats.length ? `<ul>${o.stats.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+  <h3>Dropped by</h3>${lista(sueltan, "No creature drops it.")}
+  <h3>Sold by</h3>${lista(venden, "No NPC sells it.")}
+  <h3>Bought by</h3>${lista(compran, "No NPC buys it.")}
+  ${misiones.length ? `<h3>Quests</h3>${lista(misiones.map(q => lQ(q) + `<span class="der">${(rel.premio[id] || []).includes(q) ? "reward" : "asked for"}</span>`))}` : ""}`;
+}
+
+function monstruos(jefes) {
+  const l = D.monstruos.filter(m => !!m.jefe === jefes).sort((a, b) => a.dificultad - b.dificultad || orden(a.nombre, b.nombre));
+  return `<h2>${jefes ? "Bosses" : "Creatures"}</h2>
+  ${lista(l.map(m => `${lMon(m.id)}<span class="der">${num(m.vida)} HP · ${num(m.exp)} exp · ${estrellas(m.dificultad)}</span>`))}`;
+}
+
+function monstruo(id) {
+  const m = M[id]; if (!m) return noHay();
+  const botin = m.botin.slice().sort((a, b) => b.p - a.p).map(b => `${lObj(b.o)}<span class="der">${b.max > 1 ? `${b.min}-${b.max}, ` : ""}${prob(b.p)}</span>`);
+  return `<h2>${esc(m.nombre)}</h2>
+  <p style="margin:4px 0">${m.jefe ? "Boss · " : ""}${estrellas(m.dificultad)}</p>
+  <div class="datos">${dato("Health", num(m.vida))}${dato("Experience", num(m.exp))}${dato("Damage", esc(m.ataque))}${dato("Speed", m.velocidad.toFixed(1) + " sqm/s")}${dato("Special", esc(m.estado))}</div>
+  <h3>Resistances</h3>${lista(m.res.map(esc), "No resistances or weaknesses.")}
+  <h3>Loot</h3>${lista(botin, "Nothing.")}
+  <h3>Where to find it</h3>${lista((rel.zonaDe[id] || []).map(s => lZ(s) + (Z[s].region ? `<span class="der">${esc(Z[s].region)}</span>` : "")), "Only in special events.")}
+  ${(rel.matar[id] || []).length ? `<h3>Quests</h3>${lista(rel.matar[id].map(lQ))}` : ""}`;
+}
+
+function npcs() {
+  const l = D.npcs.slice().sort((a, b) => orden(a.nombre, b.nombre));
+  return `<h2>NPCs</h2>${lista(l.map(n => `${lNPC(n.id)}<span class="der">${esc(n.lugar)}</span>`))}`;
+}
+
+function npc(id) {
+  const n = N[id]; if (!n) return noHay();
+  const vende = n.tienda.filter(a => a.compra > 0).sort((a, b) => orden(O[a.o].nombre, O[b.o].nombre)).map(a => `${lObj(a.o)}<span class="der">${num(a.compra)} gold</span>`);
+  const compra = n.tienda.filter(a => a.venta > 0).sort((a, b) => orden(O[a.o].nombre, O[b.o].nombre)).map(a => `${lObj(a.o)}<span class="der">${num(a.venta)} gold</span>`);
+  return `<h2>${esc(n.nombre)}</h2>
+  ${n.lugar ? `<p style="margin:4px 0">Lives in ${esc(n.lugar)}.</p>` : ""}${n.banquero ? `<p style="margin:4px 0">Banker: say <i>balance</i>, <i>deposit</i>, <i>withdraw</i> or <i>transfer</i>.</p>` : ""}
+  ${(rel.misionesNPC[id] || []).length ? `<h3>Quests</h3>${lista(rel.misionesNPC[id].map(q => lQ(q) + `<span class="der">level ${Q[q].nivel}</span>`))}` : ""}
+  ${vende.length ? `<h3>Sells</h3>${lista(vende)}` : ""}
+  ${compra.length ? `<h3>Buys</h3>${lista(compra)}` : ""}
+  ${n.hechizos.length ? `<h3>Teaches spells</h3>${lista(n.hechizos.map(esc))}` : ""}`;
+}
+
+function misiones() {
+  const l = D.misiones.slice().sort((a, b) => a.nivel - b.nivel || orden(a.nombre, b.nombre));
+  return `<h2>Quests</h2>${lista(l.map(q => `${lQ(q.id)}<span class="der">${lNPC(q.npc)} · level ${q.nivel}</span>`))}`;
+}
+
+function mision(id) {
+  const q = Q[id]; if (!q) return noHay();
+  const pasos = q.pasos.map((p, i) => {
+    const m = q.pasoMonstruo[i], o = q.pasoObjeto[i];
+    return esc(p) + (m ? ` <span class="der">${lMon(m)}</span>` : o ? ` <span class="der">${lObj(o)}</span>` : "");
+  });
+  const rec = q.recompensa.filter(r => !(q.outfit && q.addon === 0 && r.startsWith("Outfit: "))).map(esc);
+  return `<h2>${esc(q.nombre)}</h2>
+  <div class="datos">${dato("Given by", lNPC(q.npc))}${q.npcFin !== q.npc ? dato("Finished with", lNPC(q.npcFin)) : ""}${dato("Level", q.nivel)}${q.repetible ? dato("Repeatable", "Yes") : ""}</div>
+  ${q.desc ? `<p class="cita">${esc(q.desc)}</p>` : ""}
+  ${q.requisitos.length ? `<h3>Requires</h3>${lista(q.requisitos.map(lQ))}` : ""}
+  <h3>Tasks</h3>${lista(pasos, "Just talk to the NPC.")}
+  <h3>Reward</h3>${lista(rec, "No reward.")}
+  ${q.objetos.length ? `<div style="margin-top:8px">${q.objetos.map(o => `<span style="display:inline-flex;align-items:center;margin:0 14px 6px 0">${lObj(o.o)}${o.n > 1 ? "&nbsp;×" + o.n : ""}</span>`).join("")}</div>` : ""}
+  ${q.outfit ? `<p>Outfit: ${lF(q.outfit)}</p>` : ""}`;
+}
+
+function zonas(mazmorras) {
+  const l = D.zonas.filter(z => !!z.mazmorra === mazmorras).sort((a, b) => a.nivel - b.nivel || orden(a.nombre, b.nombre));
+  return `<h2>${mazmorras ? "Dungeons" : "Hunting grounds"}</h2>
+  ${lista(l.map(z => `${lZ(z.slug)}<span class="der">${esc(z.region)}${z.region ? " · " : ""}${mazmorras ? "level " + z.nivel : estrellas(z.nivel)}</span>`))}`;
+}
+
+function zona(s) {
+  const z = Z[s]; if (!z) return noHay();
+  return `<h2>${esc(z.nombre)}</h2>
+  <div class="datos">${dato("Region", esc(z.region))}${z.mazmorra ? dato("Recommended level", z.nivel) : dato("Difficulty", estrellas(z.nivel))}${z.jefe ? dato("Boss", lMon(z.jefe)) : ""}</div>
+  ${z.desc ? `<p class="cita">${esc(z.desc)}</p>` : ""}
+  <h3>Creatures</h3>${lista(z.monstruos.map(m => lMon(m) + `<span class="der">${num(M[m].vida)} HP · ${num(M[m].exp)} exp</span>`))}`;
+}
+
+function outfits() {
+  const l = D.outfits.slice().sort((a, b) => a.orden - b.orden || orden(a.nombre, b.nombre));
+  return `<h2>Outfits</h2>${lista(l.map(f => `${lF(f.id)}<span class="der">${f.gratis ? "free" : "quest"}</span>`))}`;
+}
+
+function outfit(id) {
+  const f = F[id]; if (!f) return noHay();
+  const qs = rel.misionesOutfit[id] || [];
+  const de = a => qs.filter(q => Q[q].addon === a);
+  const como = (texto, lista_) => lista_.length ? lista_.map(lQ).join(", ") : texto ? esc(texto) : "";
+  const base = f.gratis ? "Every player has it." : como(f.como, de(0)) || "Not available yet.";
+  return `<h2>${esc(f.nombre)}</h2>
+  ${f.desc ? `<p class="cita">${esc(f.desc)}</p>` : ""}
+  <h3>How to get it</h3><p>${base}</p>
+  <h3>Addons</h3>${lista([
+    `<b>${esc(f.addon1)}</b><span class="der">${como(f.como1, de(1)) || "Not available yet."}</span>`,
+    `<b>${esc(f.addon2)}</b><span class="der">${como(f.como2, de(2)) || "Not available yet."}</span>`])}`;
+}
+
+function busqueda(t) {
+  t = t.trim().toLowerCase();
+  const r = [];
+  const mira = (nombre, html, tipo) => { if (nombre.toLowerCase().includes(t)) r.push({ nombre, html, tipo }); };
+  D.objetos.forEach(o => mira(o.nombre, lObj(o.id), "Item"));
+  D.monstruos.forEach(m => mira(m.nombre, lMon(m.id), m.jefe ? "Boss" : "Creature"));
+  D.npcs.forEach(n => mira(n.nombre, lNPC(n.id), "NPC"));
+  D.misiones.forEach(q => mira(q.nombre, lQ(q.id), "Quest"));
+  D.zonas.forEach(z => mira(z.nombre, lZ(z.slug), z.mazmorra ? "Dungeon" : "Hunting ground"));
+  D.outfits.forEach(f => mira(f.nombre, lF(f.id), "Outfit"));
+  r.sort((a, b) => (a.nombre.toLowerCase().startsWith(t) ? 0 : 1) - (b.nombre.toLowerCase().startsWith(t) ? 0 : 1) || orden(a.nombre, b.nombre));
+  return `<h2>Search: ${esc(t)}</h2>${lista(r.slice(0, 200).map(x => `${x.html}<span class="der">${x.tipo}</span>`), "Nothing found.")}`;
+}
+
+const noHay = () => `<h2>Not found</h2><p>That page does not exist. <a href="#/">Back to the wiki</a>.</p>`;
+
+function mostrar() {
+  if (!D) return;
+  const [, sec, arg] = decodeURIComponent(location.hash.replace(/^#\/?/, "#/")).split("/");
+  const p = {
+    "": inicio, items: () => objetos(arg), item: () => objeto(arg), creatures: () => monstruos(false), bosses: () => monstruos(true),
+    creature: () => monstruo(arg), npcs, npc: () => npc(arg), quests: misiones, quest: () => mision(arg),
+    hunting: () => zonas(false), dungeons: () => zonas(true), hunt: () => zona(arg), dungeon: () => zona(arg),
+    outfits, outfit: () => outfit(arg), search: () => busqueda(arg || ""),
+  }[sec || ""];
+  cuerpo.innerHTML = p ? p() : noHay();
+  document.querySelectorAll("#indice a").forEach(a => a.classList.toggle("actual", a.getAttribute("href") === "#/" + (sec || "")));
+  const t = cuerpo.querySelector("h2");
+  document.title = (t && sec ? t.textContent + " · " : "") + "Wiki · Ysendor";
+  if (sec !== "search") window.scrollTo(0, 0);
+}
+
+let espera;
+buscar.addEventListener("input", () => {
+  clearTimeout(espera);
+  espera = setTimeout(() => { const t = buscar.value.trim(); location.hash = t.length >= 2 ? "#/search/" + encodeURIComponent(t) : "#/"; }, 250);
+});
+window.addEventListener("hashchange", mostrar);
+
+fetch("wiki/datos.json", { cache: "no-cache" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(j => { D = j; preparar(); mostrar(); })
+  .catch(() => { cuerpo.innerHTML = `<h2>The wiki is not available</h2><p>Please try again later.</p>`; });
+})();
+</script>
+</body>
+</html>
